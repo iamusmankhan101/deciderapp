@@ -1,0 +1,177 @@
+<style>
+  :root {
+    --color-primary: #050E3C;
+    --color-secondary: #002455;
+    --color-accent: #DC0000;
+  }
+  body {
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  h1, h2, h3, h4, h5, h6, .heading-font {
+    font-family: 'Clash Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+  .bg-primary { background-color: var(--color-primary); }
+  .bg-secondary { background-color: var(--color-secondary); }
+  .bg-accent { background-color: var(--color-accent); }
+  .text-primary { color: var(--color-primary); }
+  .text-accent { color: var(--color-accent); }
+  .hover\:bg-accent:hover { background-color: var(--color-accent); }
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@200,400,700,500,600,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<div class="min-h-screen bg-white py-12 px-4">
+  <div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="mb-8">
+      <div class="flex items-center justify-between mb-4">
+        <div>
+          <h1 class="text-4xl font-bold text-primary mb-2">Waitlist Dashboard</h1>
+          <p class="text-gray-600">Manage your early adopters</p>
+        </div>
+        <%= link_to root_path, class: "px-6 py-3 bg-accent text-white font-semibold rounded-xl hover:bg-red-700 transition" do %>
+          ← Back to Landing
+        <% end %>
+      </div>
+      
+      <!-- Stats -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500 text-sm font-medium">Total Signups</p>
+              <p class="text-3xl font-bold text-primary mt-1"><%= @signups.count %></p>
+            </div>
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background-color: rgba(220, 0, 0, 0.1);">
+              <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500 text-sm font-medium">Today</p>
+              <p class="text-3xl font-bold text-primary mt-1"><%= @signups.where('created_at >= ?', Time.current.beginning_of_day).count %></p>
+            </div>
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background-color: rgba(0, 36, 85, 0.1);">
+              <svg class="w-6 h-6" style="color: var(--color-secondary);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-gray-500 text-sm font-medium">This Week</p>
+              <p class="text-3xl font-bold text-primary mt-1"><%= @signups.where('created_at >= ?', Time.current.beginning_of_week).count %></p>
+            </div>
+            <div class="w-12 h-12 rounded-xl flex items-center justify-center" style="background-color: rgba(5, 14, 60, 0.1);">
+              <svg class="w-6 h-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Signups Table -->
+    <div class="bg-white rounded-2xl shadow-sm border border-gray-100 overflow-hidden">
+      <div class="px-6 py-4 border-b border-gray-100">
+        <h2 class="text-xl font-bold text-primary">All Signups</h2>
+      </div>
+      
+      <% if @signups.any? %>
+        <div class="overflow-x-auto">
+          <table class="w-full">
+            <thead class="bg-gray-50 border-b border-gray-100">
+              <tr>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">#</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Name</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Email</th>
+                <th class="px-6 py-4 text-left text-xs font-semibold text-gray-600 uppercase tracking-wider">Signed Up</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              <% @signups.each_with_index do |signup, index| %>
+                <tr class="hover:bg-gray-50 transition">
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-primary font-medium">
+                    <%= @signups.count - index %>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="flex items-center">
+                      <div class="w-10 h-10 bg-accent rounded-full flex items-center justify-center text-white font-semibold">
+                        <%= signup.name.first.upcase %>
+                      </div>
+                      <div class="ml-4">
+                        <div class="text-sm font-medium text-primary"><%= signup.name %></div>
+                      </div>
+                    </div>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap">
+                    <div class="text-sm text-primary"><%= signup.email %></div>
+                  </td>
+                  <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                    <%= time_ago_in_words(signup.created_at) %> ago
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <div class="px-6 py-12 text-center">
+          <svg class="mx-auto h-12 w-12 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+          </svg>
+          <h3 class="mt-2 text-sm font-medium text-gray-900">No signups yet</h3>
+          <p class="mt-1 text-sm text-gray-500">Get started by sharing your waitlist page.</p>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Export Section -->
+    <% if @signups.any? %>
+      <div class="mt-8 bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-bold text-primary mb-1">Export Data</h3>
+            <p class="text-sm text-gray-600">Download your waitlist as CSV</p>
+          </div>
+          <button onclick="exportToCSV()" class="px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-secondary transition">
+            Download CSV
+          </button>
+        </div>
+      </div>
+    <% end %>
+  </div>
+</div>
+
+<script>
+function exportToCSV() {
+  const signups = <%= raw @signups.to_json %>;
+  
+  let csv = 'Name,Email,Signed Up\n';
+  signups.forEach(signup => {
+    csv += `"${signup.name}","${signup.email}","${new Date(signup.created_at).toLocaleString()}"\n`;
+  });
+  
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = window.URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `fooddecide-waitlist-${new Date().toISOString().split('T')[0]}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  window.URL.revokeObjectURL(url);
+}
+</script>

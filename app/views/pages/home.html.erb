@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html class="scroll-smooth">
+<head>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@200,400,700,500,600,300&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    h1, h2, h3, h4, h5, h6, .heading-font {
+      font-family: 'Clash Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-weight: 500;
+    }
+    
+    /* Brand Colors */
+    :root {
+      --color-primary: #050E3C;
+      --color-secondary: #002455;
+      --color-accent: #DC0000;
+    }
+    
+    /* Floating Food Animation */
+    @keyframes float1 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(30px, -40px) rotate(5deg); }
+      66% { transform: translate(-20px, 30px) rotate(-3deg); }
+    }
+    
+    @keyframes float2 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(-40px, 30px) rotate(-5deg); }
+      66% { transform: translate(30px, -30px) rotate(4deg); }
+    }
+    
+    @keyframes float3 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(25px, 35px) rotate(3deg); }
+      66% { transform: translate(-30px, -25px) rotate(-4deg); }
+    }
+    
+    @keyframes float4 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      33% { transform: translate(-35px, -30px) rotate(-4deg); }
+      66% { transform: translate(25px, 40px) rotate(5deg); }
+    }
+    
+    .floating-food {
+      position: absolute;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    
+    .floating-food img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(5, 14, 60, 0.15);
+    }
+    
+    .food-1 { animation: float1 20s ease-in-out infinite; }
+    .food-2 { animation: float2 25s ease-in-out infinite; }
+    .food-3 { animation: float3 22s ease-in-out infinite; }
+    .food-4 { animation: float4 28s ease-in-out infinite; }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .animate-fadeInUp {
+      animation: fadeInUp 0.8s ease-out forwards;
+    }
+    
+    .gradient-text {
+      background: linear-gradient(135deg, var(--color-accent) 0%, #ff0000 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .bg-primary { background-color: var(--color-primary); }
+    .bg-secondary { background-color: var(--color-secondary); }
+    .bg-accent { background-color: var(--color-accent); }
+    .text-primary { color: var(--color-primary); }
+    .text-secondary { color: var(--color-secondary); }
+    .text-accent { color: var(--color-accent); }
+    
+    .feature-card {
+      background: white;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: 0 4px 6px -1px rgba(5, 14, 60, 0.05);
+      transition: all 0.3s ease;
+      border: 1px solid #f3f4f6;
+    }
+    
+    .feature-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 20px 25px -5px rgba(5, 14, 60, 0.1);
+      border-color: var(--color-secondary);
+    }
+    
+    .icon-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      background: linear-gradient(135deg, rgba(5, 14, 60, 0.05) 0%, rgba(0, 36, 85, 0.08) 100%);
+      margin-bottom: 20px;
+    }
+
+    /* ── NAV slide-down ── */
+    @keyframes navSlideDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    nav { animation: navSlideDown 0.6s ease-out both; }
+
+    /* ── Staggered hero entrance ── */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(36px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-headline { animation: heroFadeUp 0.8s ease-out 0.2s both; }
+    .hero-sub      { animation: heroFadeUp 0.8s ease-out 0.4s both; }
+    .hero-form     { animation: heroFadeUp 0.8s ease-out 0.6s both; }
+    .hero-note     { animation: heroFadeUp 0.8s ease-out 0.75s both; }
+
+    /* ── Food images entrance (scale + fade) ── */
+    @keyframes foodReveal {
+      from { opacity: 0; transform: scale(0.75); }
+      to   { opacity: 0.9; transform: scale(1); }
+    }
+    .floating-food { animation-fill-mode: both !important; }
+    .food-reveal-1 { animation: foodReveal 0.7s ease-out 0.5s both, float1 20s ease-in-out 1.2s infinite; }
+    .food-reveal-2 { animation: foodReveal 0.7s ease-out 0.7s both, float2 25s ease-in-out 1.4s infinite; }
+    .food-reveal-3 { animation: foodReveal 0.7s ease-out 0.9s both, float3 22s ease-in-out 1.6s infinite; }
+    .food-reveal-4 { animation: foodReveal 0.7s ease-out 1.1s both, float4 28s ease-in-out 1.8s infinite; }
+
+    /* ── CTA button shimmer ── */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 60%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transform: skewX(-20deg);
+      animation: shimmer 2.4s ease-in-out 1.5s infinite;
+    }
+    @keyframes shimmer {
+      0%   { left: -100%; }
+      50%  { left: 150%; }
+      100% { left: 150%; }
+    }
+    .btn-shimmer:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(220, 0, 0, 0.35);
+    }
+
+    /* ── Form container pulse glow ── */
+    @keyframes formGlow {
+      0%, 100% { box-shadow: 0 4px 20px rgba(220, 0, 0, 0.0), 0 2px 8px rgba(0,0,0,0.06); }
+      50%       { box-shadow: 0 4px 28px rgba(220, 0, 0, 0.18), 0 2px 8px rgba(0,0,0,0.06); }
+    }
+    #signup { animation: formGlow 3s ease-in-out 1.5s infinite; }
+
+    /* ── Scroll-reveal for feature items ── */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .scroll-reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Feature icon bounce on hover ── */
+    .feature-icon-wrap {
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .flex.items-start:hover .feature-icon-wrap {
+      transform: scale(1.15) rotate(-4deg);
+    }
+
+    /* ── Hero headline styling ── */
+    .word-stop {
+      color: var(--color-accent);
+      font-style: italic;
+    }
+    .word-gradient {
+      background: linear-gradient(135deg, var(--color-accent) 0%, #ff4444 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      position: relative;
+      display: inline-block;
+    }
+    .word-gradient::after {
+      content: '';
+      position: absolute;
+      left: 0; right: 0;
+      bottom: -4px;
+      height: 6px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12'%3E%3Cpath d='M2 8 Q12 2 22 8 Q32 14 42 8 Q52 2 62 8 Q72 14 82 8 Q92 2 102 8 Q112 14 118 8' stroke='%23DC0000' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-size: 60px 6px;
+      background-repeat: repeat-x;
+      opacity: 0.7;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(220,0,0,0.08);
+      border: 1px solid rgba(220,0,0,0.2);
+      color: var(--color-accent);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    /* ── Hide floating food images on smaller screens ── */
+    @media (max-width: 1279px) {
+      .floating-food { display: none !important; }
+    }
+
+    /* ── Mobile scattered food overlay ── */
+    .mobile-food-overlay {
+      display: none;
+    }
+    @media (max-width: 1279px) {
+      .mobile-food-overlay {
+        display: block;
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 2;
+        overflow: hidden;
+      }
+      .mobile-food-overlay img {
+        position: absolute;
+        object-fit: cover;
+        border-radius: 16px;
+        box-shadow: 0 8px 28px rgba(5, 14, 60, 0.18);
+        animation: foodReveal 0.7s ease-out both;
+      }
+      /* Top-left corner */
+      .mf-1 {
+        width: 105px; height: 105px;
+        top: 72px; left: -8px;
+        transform: rotate(-10deg);
+        animation-delay: 0.3s;
+      }
+      /* Top-right corner */
+      .mf-2 {
+        width: 95px; height: 95px;
+        top: 68px; right: -8px;
+        transform: rotate(9deg);
+        animation-delay: 0.45s;
+      }
+      /* Mid-left edge */
+      .mf-3 {
+        width: 90px; height: 90px;
+        top: 44%; left: -10px;
+        transform: rotate(-7deg);
+        animation-delay: 0.5s;
+      }
+      /* Mid-right edge */
+      .mf-4 {
+        width: 95px; height: 95px;
+        top: 40%; right: -10px;
+        transform: rotate(11deg);
+        animation-delay: 0.55s;
+      }
+      /* Bottom-left */
+      .mf-5 {
+        width: 88px; height: 88px;
+        bottom: 18%; left: 4px;
+        transform: rotate(8deg);
+        animation-delay: 0.65s;
+      }
+      /* Bottom-right */
+      .mf-6 {
+        width: 85px; height: 85px;
+        bottom: 20%; right: 4px;
+        transform: rotate(-9deg);
+        animation-delay: 0.7s;
+      }
+    }
+
+    /* ── Mobile hero text sizing ── */
+    @media (max-width: 640px) {
+      .hero-section-pad { padding-top: 24px !important; padding-bottom: 48px !important; }
+      .hero-headline { font-size: 30px !important; margin-top: 50px !important; }
+      .hero-sub { font-size: 16px !important; margin-bottom: 28px !important; }
+    }
+
+    /* ── Mobile: form stacks vertically ── */
+    @media (max-width: 640px) {
+      .form-inner { flex-direction: column !important; }
+      .form-inner .btn-shimmer { width: 100%; text-align: center; }
+    }
+
+    /* ── Mobile: features section ── */
+    @media (max-width: 767px) {
+      .features-grid { gap: 28px !important; }
+      .features-section-pad { padding-top: 48px !important; padding-bottom: 48px !important; }
+      .feature-icon-wrap { width: 56px !important; height: 56px !important; font-size: 24px !important; border-radius: 16px !important; flex-shrink: 0; }
+      .feature-item { gap: 16px !important; }
+      .feature-title { font-size: 18px !important; margin-bottom: 6px !important; }
+      .feature-desc { font-size: 14px !important; line-height: 1.6 !important; }
+    }
+  </style>
+</head>
+
+<div class="relative min-h-screen bg-white" style="overflow: visible;">
+  <!-- Blue to Navy gradient overlay at top -->
+  <div class="absolute top-0 left-0 right-0 h-96 pointer-events-none" style="background: linear-gradient(to bottom, rgba(0, 36, 85, 0.18) 0%, rgba(5, 14, 60, 0.12) 40%, transparent 100%); z-index: 1;"></div>
+  
+  <!-- Wrapper for floating foods with proper boundaries -->
+  <div class="absolute inset-0 pointer-events-none" style="padding: 0; margin: 0; z-index: 2;">
+  <!-- Left column — strictly within left edge -->
+  <div class="floating-food food-reveal-1" style="top: 5%; left: 1%; width: 170px; height: 170px;">
+    <img src="/kla-diner-style-burger-fkmj-videoSixteenByNineJumbo1600.jpg" alt="Burger">
+  </div>
+  <div class="floating-food food-reveal-3" style="top: 42%; left: 2%; width: 130px; height: 130px;">
+    <img src="/Chicken-Karahi-SQ.jpg" alt="Chicken Karahi">
+  </div>
+  <!-- Right column — strictly within right edge -->
+  <div class="floating-food food-reveal-2" style="top: 4%; right: 1%; width: 160px; height: 160px;">
+    <img src="/d3360ae1-bc13-4b00-9909-99a0ddf78a9d.webp" alt="Pizza">
+  </div>
+  <div class="floating-food food-reveal-1" style="top: 32%; right: 1%; width: 170px; height: 170px;">
+    <img src="/images (1).jpeg" alt="Food dish">
+  </div>
+  </div>
+
+  <!-- Mobile scattered food overlay (shown only on < 1280px) -->
+  <div class="mobile-food-overlay">
+    <img class="mf-1" src="/kla-diner-style-burger-fkmj-videoSixteenByNineJumbo1600.jpg" alt="Burger">
+    <img class="mf-2" src="/d3360ae1-bc13-4b00-9909-99a0ddf78a9d.webp" alt="Pizza">
+    <img class="mf-3" src="/Chicken-Karahi-SQ.jpg" alt="Karahi">
+    <img class="mf-4" src="/healthy-shrimp-po-boy-wraps.jpg" alt="Wrap">
+    <img class="mf-5" src="/images (1).jpeg" alt="Biryani">
+    <img class="mf-6" src="/kla-diner-style-burger-fkmj-videoSixteenByNineJumbo1600.jpg" alt="Burger 2">
+  </div>
+
+  <!-- Content -->
+  <div class="relative z-10" style="z-index: 10;">
+    <!-- Navigation -->
+    <nav class="container mx-auto px-6 py-8">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center">
+          <img src="/decidr logo.png" alt="Decidr" style="height: 36px; filter: invert(1) brightness(0);">
+        </div>
+        <div class="flex items-center">
+          <a href="#signup" class="px-6 py-2.5 text-sm font-bold text-white bg-accent hover:bg-red-700 rounded-full transition-all duration-200">
+            Join Waitlist
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero Section - Centered -->
+    <div class="hero-section-pad container mx-auto px-6 py-32">
+      <div class="max-w-4xl mx-auto text-center">
+        <div>
+<h1 class="hero-headline text-5xl md:text-6xl lg:text-7xl text-primary mb-6 heading-font" style="font-weight: 500; line-height: 1.08;">
+            <span class="word-stop">STOP</span> wasting hours<br>deciding <span class="word-gradient">what to eat.</span>
+          </h1>
+          <p class="hero-sub text-xl md:text-2xl text-gray-500 mb-12 leading-relaxed max-w-2xl mx-auto">
+            Get <strong style="color: var(--color-primary); font-weight: 700;">3 perfect choices</strong> instantly — based on your taste, mood, and habits.<br class="hidden md:block"> No scrolling. No confusion.
+          </p>
+          
+          <!-- Flash Messages -->
+          <% if notice %>
+            <div class="mb-6 p-4 bg-green-50 border-2 border-green-500 text-green-800 rounded-2xl flex items-center justify-center space-x-3 max-w-md mx-auto">
+              <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="font-medium"><%= notice %></span>
+            </div>
+          <% end %>
+
+          <% if alert %>
+            <div class="mb-6 p-4 bg-red-50 border-2 border-accent text-accent rounded-2xl flex items-center justify-center space-x-3 max-w-md mx-auto">
+              <svg class="w-6 h-6 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="font-medium"><%= alert %></span>
+            </div>
+          <% end %>
+          
+          <!-- Email Signup Form -->
+          <div id="signup" class="hero-form bg-white rounded-3xl p-2 shadow-lg border border-gray-100 mb-6 max-w-2xl mx-auto">
+            <%= form_with model: @waitlist_signup, url: waitlist_signups_path, class: "form-inner flex flex-col sm:flex-row gap-2" do |f| %>
+              <div class="flex-1">
+                <%= f.email_field :email, 
+                    placeholder: "Enter your email", 
+                    required: true,
+                    class: "w-full px-6 py-4 text-base border-0 rounded-2xl focus:outline-none focus:ring-2 focus:ring-accent bg-gray-50 placeholder-gray-400 font-medium" %>
+              </div>
+              <%= f.hidden_field :name, value: "Waitlist User" %>
+              <%= f.submit "Get Early Access →",
+                  class: "btn-shimmer px-8 py-4 text-base font-bold text-white bg-accent rounded-2xl cursor-pointer whitespace-nowrap" %>
+            <% end %>
+          </div>
+          
+          <p class="hero-note text-sm text-gray-500">
+            We'll send you emails upon signing up—if you don't see them, check your spam or promotions tab.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="features-section-pad container mx-auto px-6 py-20 bg-white">
+      <div class="max-w-6xl mx-auto">
+        <div class="features-grid grid md:grid-cols-2 gap-12">
+          <!-- Feature 1 -->
+          <div class="feature-item flex items-start space-x-6 scroll-reveal">
+            <div class="flex-shrink-0">
+              <div class="feature-icon-wrap w-20 h-20 rounded-3xl flex items-center justify-center text-3xl" style="background: linear-gradient(135deg, rgba(5, 14, 60, 0.06) 0%, rgba(0, 36, 85, 0.08) 100%);">
+                🛒
+              </div>
+            </div>
+            <div>
+              <h3 class="feature-title text-2xl text-primary mb-3 heading-font" style="font-weight: 500;">Smarter decisions</h3>
+              <p class="feature-desc text-gray-600 leading-relaxed">
+                Get a list of just what you need. Nothing you don't.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 2 -->
+          <div class="feature-item flex items-start space-x-6 scroll-reveal" style="transition-delay: 0.1s;">
+            <div class="flex-shrink-0">
+              <div class="feature-icon-wrap w-20 h-20 rounded-3xl flex items-center justify-center text-3xl" style="background: linear-gradient(135deg, rgba(5, 14, 60, 0.06) 0%, rgba(0, 36, 85, 0.08) 100%);">
+                🧠
+              </div>
+            </div>
+            <div>
+              <h3 class="feature-title text-2xl text-primary mb-3 heading-font" style="font-weight: 500;">No-brainer choices</h3>
+              <p class="feature-desc text-gray-600 leading-relaxed">
+                We tell you what to order and when. So you don't have to think about it.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 3 -->
+          <div class="feature-item flex items-start space-x-6 scroll-reveal" style="transition-delay: 0.2s;">
+            <div class="flex-shrink-0">
+              <div class="feature-icon-wrap w-20 h-20 rounded-3xl flex items-center justify-center text-3xl" style="background: linear-gradient(135deg, rgba(5, 14, 60, 0.06) 0%, rgba(0, 36, 85, 0.08) 100%);">
+                🍽️
+              </div>
+            </div>
+            <div>
+              <h3 class="feature-title text-2xl text-primary mb-3 heading-font" style="font-weight: 500;">Real food, real life</h3>
+              <p class="feature-desc text-gray-600 leading-relaxed">
+                Stay consistent without the pressure. Let the habit grow, one meal at a time.
+              </p>
+            </div>
+          </div>
+
+          <!-- Feature 4 -->
+          <div class="feature-item flex items-start space-x-6 scroll-reveal" style="transition-delay: 0.3s;">
+            <div class="flex-shrink-0">
+              <div class="feature-icon-wrap w-20 h-20 rounded-3xl flex items-center justify-center text-3xl" style="background: linear-gradient(135deg, rgba(5, 14, 60, 0.06) 0%, rgba(0, 36, 85, 0.08) 100%);">
+                ⚡
+              </div>
+            </div>
+            <div>
+              <h3 class="feature-title text-2xl text-primary mb-3 heading-font" style="font-weight: 500;">Built for busy humans</h3>
+              <p class="feature-desc text-gray-600 leading-relaxed">
+                Food decisions that fit your life. Not the other way around.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="container mx-auto px-6 py-12 border-t border-gray-100">
+      <div class="max-w-6xl mx-auto">
+        <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+          <div class="flex items-center">
+            <img src="/decidr logo.png" alt="Decidr" style="height: 28px; filter: invert(1) brightness(0); opacity: 0.6;">
+          </div>
+          <p class="text-gray-500 text-sm">© 2025 Decidr™. All rights reserved.</p>
+          <p class="text-xs text-gray-400">Crafted and brought to life by HYPERMODE</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+</div>
+
+<script>
+  // Scroll-triggered reveal for feature cards
+  const revealEls = document.querySelectorAll('.scroll-reveal');
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('in-view');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  revealEls.forEach(el => revealObserver.observe(el));
+</script>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Decision Engine - Join the Waitlist</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <div class="logo">
+                <span class="emoji">🍽️</span>
+                <h1>Food Decision Engine</h1>
+            </div>
+            <h2 class="tagline">Stop scrolling. Start eating.</h2>
+            <p class="subtitle">Your personalized Top 3 restaurant picks in 30 seconds. No endless menus. No decision fatigue.</p>
+        </header>
+
+        <!-- Problem Section -->
+        <section class="problem">
+            <h3>Tired of spending 20 minutes choosing where to eat?</h3>
+            <div class="pain-points">
+                <div class="pain-point">
+                    <span class="icon">😩</span>
+                    <p>Scrolling through endless restaurant lists</p>
+                </div>
+                <div class="pain-point">
+                    <span class="icon">🤔</span>
+                    <p>Reading hundreds of reviews</p>
+                </div>
+                <div class="pain-point">
+                    <span class="icon">⏰</span>
+                    <p>Wasting lunch break deciding what to order</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Solution Section -->
+        <section class="solution">
+            <h3>We decide for you. In 3 taps.</h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h4>Tell us your mood</h4>
+                    <p>Quick, comfort, or adventure?</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h4>Set your budget</h4>
+                    <p>We match you with the right spots</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h4>Get your Top 3</h4>
+                    <p>Best Match, Best Value, Safe Choice</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <h3>Gets smarter with every order</h3>
+            <div class="feature-grid">
+                <div class="feature">
+                    <span class="feature-icon">🎯</span>
+                    <h4>Learns Your Taste</h4>
+                    <p>Adapts to what you actually order, not just what you browse</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">⚡</span>
+                    <h4>30 Seconds Max</h4>
+                    <p>From app open to decision made. No scrolling, no regret</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">🔥</span>
+                    <h4>Your Flavor Profile</h4>
+                    <p>See your patterns: Value Seeker? Spice Hunter? Explorer?</p>
+                </div>
+                <div class="feature">
+                    <span class="feature-icon">📍</span>
+                    <h4>Smart Recommendations</h4>
+                    <p>Best Match, Best Value, or Safe Choice—you pick</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Social Proof Placeholder -->
+        <section class="social-proof">
+            <p class="join-count"><strong>🎉 Be among the first 100 to get early access</strong></p>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <h3>Join the waitlist</h3>
+            <p class="cta-subtitle">Get early access when we launch in Lahore</p>
+            
+            <form id="waitlist-form" class="waitlist-form">
+                <div class="form-group">
+                    <input 
+                        type="email" 
+                        id="email" 
+                        name="email" 
+                        placeholder="Enter your email" 
+                        required
+                        autocomplete="email"
+                    >
+                    <button type="submit" id="submit-btn">
+                        <span class="btn-text">Join Waitlist</span>
+                        <span class="btn-loader" style="display: none;">⏳</span>
+                    </button>
+                </div>
+                <p class="form-hint">No spam. Just early access when we launch.</p>
+                <div id="form-message" class="form-message"></div>
+            </form>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Made for people who hate deciding what to eat</p>
+            <p class="footer-location">📍 Launching in Lahore, Pakistan</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
